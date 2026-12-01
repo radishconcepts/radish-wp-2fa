@@ -3,7 +3,7 @@ Contributors: radishconcepts
 Tags: two-factor-authentication, 2fa, totp, security, multisite
 Requires at least: 6.2
 Tested up to: 6.7
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 Requires PHP: 8.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -96,13 +96,16 @@ Yes. Place your own templates in `your-theme/radish-2fa/setup.php`, `challenge.p
 
 = What WordPress and PHP versions are required? =
 
-WordPress 6.2 or higher and PHP 8.1 or higher. Libsodium is built into PHP from 7.2 onwards, so no extra extension is needed.
+WordPress 6.2 or higher and PHP 8.1 or higher. The PHP sodium extension is recommended. Without it, the plugin uses the sodium_compat polyfill that ships with WordPress.
 
 == Screenshots ==
 
 <!-- TODO: Add screenshots. Recommended: (1) the role-enforcement settings page, (2) the frontend /2fa/setup page with QR code, (3) the /2fa/challenge page, (4) the backup codes screen, (5) the user-edit reset block. Name files screenshot-1.png, screenshot-2.png, etc. in the /assets/ directory. -->
 
 == Changelog ==
+
+= 0.3.3 =
+* Fix: Two-factor authentication works on servers where the PHP sodium extension is disabled. Before, the first setup or verification page ended in a fatal error, and users who had to use 2FA could not sign in.
 
 = 0.3.2 =
 * Fix: A cache flush (for example during a deploy) no longer interrupts setting up two-factor authentication. Before, the new QR code was thrown away while the user was scanning it, and every code from their app was rejected as incorrect.

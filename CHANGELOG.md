@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-01
+
 ### Fixed
 - 2FA works on servers without the PHP `sodium` extension. WordPress then loads its bundled sodium_compat polyfill, whose `sodium_memzero()` always throws a `SodiumException`, so `Crypto::encrypt()` and `Crypto::decrypt()` ended in a fatal error on the first setup or challenge page, and every user in an enforced role was locked out of wp-admin. `Crypto` now calls `sodium_memzero()` only when the extension is loaded and otherwise clears the key variable. Secrets encrypted with the extension decrypt with the polyfill and the other way round, so a server can switch without a reset.
 
@@ -146,7 +148,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `radish_2fa_totp_issuer` filter for customizing the TOTP app issuer label.
 - Dutch translation; `.pot` file shipped for additional locales.
 
-[Unreleased]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.3...HEAD
+[0.3.3]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.2.4...v0.3.0

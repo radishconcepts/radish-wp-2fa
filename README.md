@@ -178,7 +178,7 @@ Unit tests (PHPUnit 10) cover Crypto, Totp, BackupCodes, Nonce, Routes, and Role
 
 ## Requirements
 
-- PHP **8.1+** (libsodium is built in from 7.2)
+- PHP **8.1+**, preferably with the `sodium` extension (without it, WordPress's bundled sodium_compat polyfill is used)
 - WordPress **6.2+**
 - `pragmarx/google2fa` ^8.0
 - `bacon/bacon-qr-code` ^2.0 || ^3.0
