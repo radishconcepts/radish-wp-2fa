@@ -42,6 +42,31 @@ final class RoutesTest extends TestCase {
 		self::assertSame( '', Routes::action_for_mode( 'admin' ) );
 	}
 
+	protected function tearDown(): void {
+		unset( $GLOBALS['wp'] );
+	}
+
+	public function test_setup_and_challenge_requests_are_recognised(): void {
+		$GLOBALS['wp'] = (object) [ 'query_vars' => [ Routes::QUERY_VAR => Routes::ACTION_SETUP ] ];
+		self::assertTrue( Routes::is_current_request() );
+
+		$GLOBALS['wp'] = (object) [ 'query_vars' => [ Routes::QUERY_VAR => Routes::ACTION_CHALLENGE ] ];
+		self::assertTrue( Routes::is_current_request() );
+	}
+
+	public function test_other_requests_are_not_a_2fa_route(): void {
+		self::assertFalse( Routes::is_current_request() );
+
+		$GLOBALS['wp'] = (object) [ 'query_vars' => [] ];
+		self::assertFalse( Routes::is_current_request() );
+
+		$GLOBALS['wp'] = (object) [ 'query_vars' => [ Routes::QUERY_VAR => 'admin' ] ];
+		self::assertFalse( Routes::is_current_request() );
+
+		$GLOBALS['wp'] = (object) [ 'query_vars' => [ Routes::QUERY_VAR => [ Routes::ACTION_SETUP ] ] ];
+		self::assertFalse( Routes::is_current_request() );
+	}
+
 	public function test_url_for_action_points_at_the_matching_route(): void {
 		self::assertStringContainsString( '/2fa/challenge/', Routes::url_for_action( Routes::ACTION_CHALLENGE, 'abc' ) );
 		self::assertStringContainsString( '/2fa/setup/', Routes::url_for_action( Routes::ACTION_SETUP, 'abc' ) );

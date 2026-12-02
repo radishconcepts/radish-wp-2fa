@@ -39,6 +39,21 @@ final class Controller {
 		add_action( 'init', [ $this, 'maybe_flush_rewrites' ], 99 );
 		add_filter( 'query_vars', [ $this, 'register_query_vars' ] );
 		add_action( 'template_redirect', [ $this, 'route' ] );
+		add_filter( 'rtl_override_redirect', [ $this, 'bypass_force_login' ] );
+	}
+
+	/**
+	 * Let the "Redirect to login if not logged in" plugin skip the 2FA routes.
+	 *
+	 * The setup and challenge pages run before the auth cookie is set. That
+	 * plugin sends every logged-out visitor to wp-login.php, so the user went
+	 * back to the password form and never saw the 2FA step. route() ends every
+	 * request to these routes, so no site content reaches a logged-out visitor.
+	 *
+	 * @param mixed $override True when another callback already skips the redirect.
+	 */
+	public function bypass_force_login( $override ): bool {
+		return true === $override || Routes::is_current_request();
 	}
 
 	public function register_rewrites(): void {

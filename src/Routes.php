@@ -50,6 +50,19 @@ final class Routes {
 		return self::ACTION_CHALLENGE === $action ? self::challenge_url( $token ) : self::setup_url( $token );
 	}
 
+	/**
+	 * Whether the current request opens the setup or challenge route.
+	 *
+	 * Reads the parsed request (`$wp->query_vars`) instead of the main query,
+	 * because WP fills it before the `parse_request` action fires.
+	 */
+	public static function is_current_request(): bool {
+		$wp     = $GLOBALS['wp'] ?? null;
+		$action = is_object( $wp ) ? ( $wp->query_vars[ self::QUERY_VAR ] ?? '' ) : '';
+
+		return in_array( $action, [ self::ACTION_SETUP, self::ACTION_CHALLENGE ], true );
+	}
+
 	public static function setup_path(): string {
 		return self::SETUP_PATH;
 	}
