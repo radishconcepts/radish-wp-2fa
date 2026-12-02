@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-02
+
 ### Fixed
 - On multisite the network settings page lists the roles of every site, not only those of the main site. A role that exists on one site only, such as a shop manager on a shop site, could not be enforced: it was missing from the list and was dropped on save. Each site keeps its own role list in its `{prefix}user_roles` option; `Roles::available_roles()` combines them, and a role that is missing on some sites says on which sites it exists. Enforcement already looked at the user's roles on every site, so a checked site-specific role works right away.
 
@@ -151,7 +153,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `radish_2fa_totp_issuer` filter for customizing the TOTP app issuer label.
 - Dutch translation; `.pot` file shipped for additional locales.
 
-[Unreleased]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.3...HEAD
+[Unreleased]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.4...HEAD
+[0.3.4]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.0...v0.3.1
