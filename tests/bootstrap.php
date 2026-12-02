@@ -40,7 +40,7 @@ if ( ! defined( 'RADISH_2FA_VERSION' ) ) {
  *
  * @var array<string,mixed>
  */
-global $rt2fa_test_transients, $rt2fa_test_transient_ttls, $rt2fa_test_options, $rt2fa_test_user_meta, $rt2fa_test_super_admin, $rt2fa_test_actions, $rt2fa_test_mails, $rt2fa_test_multisite, $rt2fa_test_blogs;
+global $rt2fa_test_transients, $rt2fa_test_transient_ttls, $rt2fa_test_options, $rt2fa_test_user_meta, $rt2fa_test_super_admin, $rt2fa_test_actions, $rt2fa_test_mails, $rt2fa_test_multisite, $rt2fa_test_blogs, $rt2fa_test_roles;
 $rt2fa_test_transients     = [];
 $rt2fa_test_transient_ttls = [];
 $rt2fa_test_options      = [];
@@ -50,6 +50,7 @@ $rt2fa_test_actions      = [];
 $rt2fa_test_mails        = [];
 $rt2fa_test_multisite    = false;
 $rt2fa_test_blogs        = [];
+$rt2fa_test_roles        = [];
 
 if ( ! function_exists( 'add_action' ) ) {
 	function add_action( string $hook, $callback, int $priority = 10, int $accepted_args = 1 ): bool {
@@ -136,7 +137,7 @@ if ( ! function_exists( 'get_blogs_of_user' ) ) {
 
 		$blogs = [];
 		foreach ( $rt2fa_test_blogs as $blog_id => $blog ) {
-			if ( ! in_array( $user_id, $blog['members'], true ) ) {
+			if ( ! in_array( $user_id, $blog['members'] ?? [], true ) ) {
 				continue;
 			}
 			if ( ! $all && ! empty( $blog['archived'] ) ) {
@@ -146,6 +147,57 @@ if ( ! function_exists( 'get_blogs_of_user' ) ) {
 		}
 
 		return $blogs;
+	}
+}
+
+/**
+ * Sites of the network, in blog ID order. Entries may carry an 'options'
+ * map, read by get_blog_option().
+ */
+if ( ! function_exists( 'get_sites' ) ) {
+	function get_sites( array $args = [] ): array {
+		global $rt2fa_test_blogs;
+
+		$ids = array_keys( $rt2fa_test_blogs );
+		sort( $ids );
+
+		if ( 'ids' === ( $args['fields'] ?? '' ) ) {
+			return $ids;
+		}
+
+		return array_map( static fn ( int $id ) => (object) [ 'blog_id' => (string) $id ], $ids );
+	}
+}
+
+if ( ! function_exists( 'get_blog_option' ) ) {
+	function get_blog_option( int $blog_id, string $key, $default = false ) {
+		global $rt2fa_test_blogs;
+
+		return $rt2fa_test_blogs[ $blog_id ]['options'][ $key ] ?? $default;
+	}
+}
+
+if ( ! function_exists( 'translate_user_role' ) ) {
+	function translate_user_role( string $name, string $domain = 'default' ): string {
+		return $name;
+	}
+}
+
+if ( ! class_exists( 'WP_Roles' ) ) {
+	class WP_Roles {
+		/** @var array<string,array{name:string}> */
+		public array $roles = [];
+	}
+}
+
+if ( ! function_exists( 'wp_roles' ) ) {
+	function wp_roles(): WP_Roles {
+		global $rt2fa_test_roles;
+
+		$roles        = new WP_Roles();
+		$roles->roles = (array) $rt2fa_test_roles;
+
+		return $roles;
 	}
 }
 

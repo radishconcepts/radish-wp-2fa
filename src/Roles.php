@@ -35,6 +35,65 @@ final class Roles {
 	}
 
 	/**
+	 * Roles an admin can enforce, keyed by role key.
+	 *
+	 * On multisite every site keeps its own role list, and the settings live
+	 * on the network. The list is the union of all sites, so a role that only
+	 * exists on one site (a shop manager on the shop site, for example) can
+	 * be enforced too. The label comes from the first site that has the role.
+	 *
+	 * `sites` names the sites that have the role. It is empty on a single
+	 * site and for a role that exists on every site of the network.
+	 *
+	 * @return array<string,array{label:string,sites:string[]}>
+	 */
+	public function available_roles(): array {
+		if ( ! is_multisite() ) {
+			$out = [];
+			foreach ( wp_roles()->roles as $key => $role ) {
+				$out[ $key ] = [
+					'label' => translate_user_role( $role['name'] ?? $key ),
+					'sites' => [],
+				];
+			}
+
+			return $out;
+		}
+
+		global $wpdb;
+
+		$site_ids = array_map( 'intval', get_sites( [ 'number' => 0, 'fields' => 'ids' ] ) );
+		$labels   = [];
+		$holders  = [];
+
+		foreach ( $site_ids as $site_id ) {
+			$site_roles = get_blog_option( $site_id, $wpdb->get_blog_prefix( $site_id ) . 'user_roles', [] );
+			if ( ! is_array( $site_roles ) ) {
+				continue;
+			}
+
+			foreach ( $site_roles as $key => $role ) {
+				$labels[ $key ]  ??= translate_user_role( $role['name'] ?? $key );
+				$holders[ $key ][] = $site_id;
+			}
+		}
+
+		$out = [];
+		foreach ( $labels as $key => $label ) {
+			$on_every_site = count( $holders[ $key ] ) === count( $site_ids );
+
+			$out[ $key ] = [
+				'label' => $label,
+				'sites' => $on_every_site
+					? []
+					: array_map( static fn ( int $id ): string => (string) get_blog_option( $id, 'blogname' ), $holders[ $key ] ),
+			];
+		}
+
+		return $out;
+	}
+
+	/**
 	 * Collect the user's roles on every site of the network they belong to.
 	 *
 	 * `$user->roles` only holds the roles on the current site, while the auth

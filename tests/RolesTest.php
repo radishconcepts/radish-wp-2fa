@@ -12,8 +12,9 @@ use WP_User;
 final class RolesTest extends TestCase {
 
 	protected function setUp(): void {
-		global $rt2fa_test_options, $rt2fa_test_super_admin, $rt2fa_test_multisite, $rt2fa_test_blogs, $rt2fa_test_user_meta;
+		global $rt2fa_test_options, $rt2fa_test_super_admin, $rt2fa_test_multisite, $rt2fa_test_blogs, $rt2fa_test_user_meta, $rt2fa_test_roles;
 		$rt2fa_test_options     = [];
+		$rt2fa_test_roles       = [];
 		$rt2fa_test_super_admin = false;
 		$rt2fa_test_multisite   = false;
 		$rt2fa_test_blogs       = [];
@@ -21,7 +22,8 @@ final class RolesTest extends TestCase {
 	}
 
 	protected function tearDown(): void {
-		global $rt2fa_test_multisite, $rt2fa_test_blogs, $rt2fa_test_user_meta;
+		global $rt2fa_test_multisite, $rt2fa_test_blogs, $rt2fa_test_user_meta, $rt2fa_test_roles;
+		$rt2fa_test_roles     = [];
 		$rt2fa_test_multisite = false;
 		$rt2fa_test_blogs     = [];
 		$rt2fa_test_user_meta = [];
@@ -130,6 +132,67 @@ final class RolesTest extends TestCase {
 		self::assertTrue( Roles::instance()->user_requires_2fa( $user ) );
 	}
 
+	public function test_available_roles_on_single_site_are_the_site_roles(): void {
+		global $rt2fa_test_roles;
+		$rt2fa_test_roles = [
+			'administrator' => [ 'name' => 'Administrator' ],
+			'editor'        => [ 'name' => 'Editor' ],
+		];
+
+		self::assertSame(
+			[
+				'administrator' => [ 'label' => 'Administrator', 'sites' => [] ],
+				'editor'        => [ 'label' => 'Editor', 'sites' => [] ],
+			],
+			Roles::instance()->available_roles()
+		);
+	}
+
+	public function test_available_roles_on_multisite_include_roles_of_every_site(): void {
+		$this->enable_multisite();
+		$this->add_site( 1, 'Main', [ 'administrator' => 'Administrator', 'editor' => 'Editor' ] );
+		$this->add_site( 2, 'Blog', [ 'administrator' => 'Administrator', 'editor' => 'Editor' ] );
+		$this->add_site( 3, 'Shop', [ 'administrator' => 'Administrator', 'shop_manager' => 'Shop manager' ] );
+
+		$roles = Roles::instance()->available_roles();
+
+		self::assertSame( [ 'administrator', 'editor', 'shop_manager' ], array_keys( $roles ) );
+		self::assertSame( [ 'label' => 'Administrator', 'sites' => [] ], $roles['administrator'], 'A role on every site lists no sites' );
+		self::assertSame( [ 'label' => 'Editor', 'sites' => [ 'Main', 'Blog' ] ], $roles['editor'] );
+		self::assertSame( [ 'label' => 'Shop manager', 'sites' => [ 'Shop' ] ], $roles['shop_manager'] );
+	}
+
+	public function test_available_roles_take_the_label_of_the_first_site(): void {
+		$this->enable_multisite();
+		$this->add_site( 1, 'Main', [ 'member' => 'Member' ] );
+		$this->add_site( 2, 'Club', [ 'member' => 'Club member' ] );
+
+		self::assertSame( 'Member', Roles::instance()->available_roles()['member']['label'] );
+	}
+
+	public function test_available_roles_skip_a_site_without_a_role_list(): void {
+		global $rt2fa_test_blogs;
+		$this->enable_multisite();
+		$this->add_site( 1, 'Main', [ 'administrator' => 'Administrator' ] );
+		$rt2fa_test_blogs[2] = [ 'options' => [ 'blogname' => 'Broken', 'wp_2_user_roles' => 'garbage' ] ];
+
+		self::assertSame(
+			[ 'administrator' => [ 'label' => 'Administrator', 'sites' => [ 'Main' ] ] ],
+			Roles::instance()->available_roles()
+		);
+	}
+
+	public function test_multisite_role_of_one_site_can_be_enforced(): void {
+		$this->set_settings( [ 'enforced_roles' => [ 'shop_manager' ] ] );
+		$this->enable_multisite();
+		$this->add_site_role( 12, 1, [ 'subscriber' ] );
+		$this->add_site_role( 12, 3, [ 'shop_manager' ] );
+
+		$user = new WP_User( 12, [ 'subscriber' ], 'winkel' );
+
+		self::assertTrue( Roles::instance()->user_requires_2fa( $user ) );
+	}
+
 	private function enable_multisite(): void {
 		global $rt2fa_test_multisite;
 		$rt2fa_test_multisite = true;
@@ -148,6 +211,21 @@ final class RolesTest extends TestCase {
 
 		$caps = array_is_list( $roles ) ? array_fill_keys( $roles, true ) : $roles;
 		update_user_meta( $user_id, $wpdb->get_blog_prefix( $blog_id ) . 'capabilities', $caps );
+	}
+
+	/**
+	 * Register a network site with its own role list, stored the way
+	 * WordPress does: in the `{prefix}user_roles` option of that site.
+	 *
+	 * @param array<string,string> $roles Role key => label.
+	 */
+	private function add_site( int $blog_id, string $name, array $roles ): void {
+		global $rt2fa_test_blogs, $wpdb;
+
+		$rt2fa_test_blogs[ $blog_id ]['options'] = [
+			'blogname'                                        => $name,
+			$wpdb->get_blog_prefix( $blog_id ) . 'user_roles' => array_map( static fn ( string $label ) => [ 'name' => $label ], $roles ),
+		];
 	}
 
 	private function set_settings( array $settings ): void {

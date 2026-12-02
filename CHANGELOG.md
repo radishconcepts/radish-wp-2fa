@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- On multisite the network settings page lists the roles of every site, not only those of the main site. A role that exists on one site only, such as a shop manager on a shop site, could not be enforced: it was missing from the list and was dropped on save. Each site keeps its own role list in its `{prefix}user_roles` option; `Roles::available_roles()` combines them, and a role that is missing on some sites says on which sites it exists. Enforcement already looked at the user's roles on every site, so a checked site-specific role works right away.
+
 ## [0.3.3] - 2026-12-01
 
 ### Fixed

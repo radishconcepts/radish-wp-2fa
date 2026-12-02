@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-09T08:55:18+00:00\n"
+"POT-Creation-Date: 2026-12-02T07:59:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: radish-2fa\n"
@@ -41,8 +41,10 @@ msgstr ""
 msgid "https://www.radishconcepts.com"
 msgstr ""
 
-#: src/Admin/Reset.php:48 src/Admin/SelfManage.php:61
-#: templates/challenge-email.php:19 templates/challenge.php:16
+#: src/Admin/Reset.php:48
+#: src/Admin/SelfManage.php:61
+#: templates/challenge-email.php:19
+#: templates/challenge.php:16
 msgid "Two-factor authentication"
 msgstr ""
 
@@ -50,7 +52,8 @@ msgstr ""
 msgid "Two-factor authentication has been reset. The user must set it up again on next login."
 msgstr ""
 
-#: src/Admin/Reset.php:58 src/Admin/SelfManage.php:86
+#: src/Admin/Reset.php:58
+#: src/Admin/SelfManage.php:86
 msgid "Status"
 msgstr ""
 
@@ -98,7 +101,9 @@ msgstr ""
 msgid "Wipes the TOTP secret and backup codes and terminates all active sessions for this user."
 msgstr ""
 
-#: src/Admin/Reset.php:130 src/Admin/Settings.php:63 src/Admin/Settings.php:157
+#: src/Admin/Reset.php:130
+#: src/Admin/Settings.php:66
+#: src/Admin/Settings.php:166
 msgid "You do not have permission to do this."
 msgstr ""
 
@@ -168,67 +173,89 @@ msgstr ""
 msgid "You must be signed in."
 msgstr ""
 
-#: src/Admin/Settings.php:75
+#: src/Admin/Settings.php:78
 msgid "Settings saved."
 msgstr ""
 
-#: src/Admin/Settings.php:82
+#: src/Admin/Settings.php:85
 msgid "Authentication methods"
 msgstr ""
 
-#: src/Admin/Settings.php:84
+#: src/Admin/Settings.php:87
 msgid "Choose which two-factor methods users can pick from. Authenticator app is always available; email is opt-in."
 msgstr ""
 
-#: src/Admin/Settings.php:90 src/Admin/Settings.php:93
+#: src/Admin/Settings.php:93
+#: src/Admin/Settings.php:96
 msgid "Methods"
 msgstr ""
 
-#: src/Admin/Settings.php:96
+#: src/Admin/Settings.php:99
 msgid "Authenticator app (TOTP)"
 msgstr ""
 
-#: src/Admin/Settings.php:98
+#: src/Admin/Settings.php:101
 msgid "Always available."
 msgstr ""
 
-#: src/Admin/Settings.php:102 src/Methods/Method.php:31
+#: src/Admin/Settings.php:105
+#: src/Methods/Method.php:31
 msgid "Email"
 msgstr ""
 
-#: src/Admin/Settings.php:104
+#: src/Admin/Settings.php:107
 msgid "Send a one-time code to the user’s WordPress profile email."
 msgstr ""
 
-#: src/Admin/Settings.php:112
+#: src/Admin/Settings.php:115
 msgid "Enforced roles"
 msgstr ""
 
-#: src/Admin/Settings.php:114
+#: src/Admin/Settings.php:117
 msgid "Users with a checked role must set up two-factor authentication before they can access the site."
 msgstr ""
 
-#: src/Admin/Settings.php:120 src/Admin/Settings.php:123
+#: src/Admin/Settings.php:119
+msgid "The list holds the roles of every site in the network. A checked role on any site means 2FA on all sites."
+msgstr ""
+
+#: src/Admin/Settings.php:126
+#: src/Admin/Settings.php:129
 msgid "Roles"
 msgstr ""
 
-#: src/Admin/Settings.php:137
+#: src/Admin/Settings.php:146
 msgid "Super admins"
 msgstr ""
 
-#: src/Admin/Settings.php:141
+#: src/Admin/Settings.php:150
 msgid "Require 2FA for all super admins (strongly recommended)"
 msgstr ""
 
-#: src/Admin/Settings.php:149
+#: src/Admin/Settings.php:158
 msgid "Save"
 msgstr ""
+
+#. translators: %s: comma-separated list of site names.
+#: src/Admin/Settings.php:348
+#, php-format
+msgid "Only on: %s"
+msgstr ""
+
+#. translators: 1: comma-separated list of site names, 2: number of sites not listed.
+#: src/Admin/Settings.php:353
+#, php-format
+msgid "Only on: %1$s and %2$d other site"
+msgid_plural "Only on: %1$s and %2$d other sites"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Auth/ApiLogin.php:59
 msgid "Password-based API login is disabled for accounts with two-factor authentication. Use an Application Password."
 msgstr ""
 
-#: src/Auth/Enforcement.php:108 src/Auth/Enforcement.php:168
+#: src/Auth/Enforcement.php:108
+#: src/Auth/Enforcement.php:168
 msgid "This session has not passed two-factor authentication. Reload the page to verify your sign-in."
 msgstr ""
 
@@ -236,12 +263,15 @@ msgstr ""
 msgid "Your changes were not saved. For your security, confirm your sign-in with your verification code first, then submit the form again."
 msgstr ""
 
-#: src/Auth/Enforcement.php:158 src/Auth/Enforcement.php:182
+#: src/Auth/Enforcement.php:158
+#: src/Auth/Enforcement.php:182
 msgid "Verification required"
 msgstr ""
 
-#: src/Auth/Enforcement.php:162 src/Auth/Enforcement.php:186
-#: templates/challenge-email.php:26 templates/challenge.php:23
+#: src/Auth/Enforcement.php:162
+#: src/Auth/Enforcement.php:186
+#: templates/challenge-email.php:26
+#: templates/challenge.php:23
 msgid "Enter verification code"
 msgstr ""
 
@@ -261,11 +291,13 @@ msgstr ""
 msgid "The code is incorrect. Please try again."
 msgstr ""
 
-#: src/Frontend/Controller.php:309 src/Frontend/Controller.php:450
+#: src/Frontend/Controller.php:309
+#: src/Frontend/Controller.php:450
 msgid "A new code has been sent."
 msgstr ""
 
-#: src/Frontend/Controller.php:312 src/Frontend/Controller.php:453
+#: src/Frontend/Controller.php:312
+#: src/Frontend/Controller.php:453
 msgid "You have requested too many codes. Please wait a bit and try again."
 msgstr ""
 
@@ -296,7 +328,8 @@ msgid "[%s] Your verification code"
 msgstr ""
 
 #. translators: %s: user login
-#: src/Security/EmailMailer.php:94 src/Security/EmailMailer.php:178
+#: src/Security/EmailMailer.php:94
+#: src/Security/EmailMailer.php:178
 #, php-format
 msgid "Hi %s,"
 msgstr ""
@@ -306,18 +339,21 @@ msgid "Use the code below to finish signing in."
 msgstr ""
 
 #. translators: %d: minutes
-#: src/Security/EmailMailer.php:100 src/Security/EmailMailer.php:188
+#: src/Security/EmailMailer.php:100
+#: src/Security/EmailMailer.php:188
 #, php-format
 msgid "This code expires in %d minute."
 msgid_plural "This code expires in %d minutes."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Security/EmailMailer.php:103 src/Security/EmailMailer.php:191
+#: src/Security/EmailMailer.php:103
+#: src/Security/EmailMailer.php:191
 msgid "If you did not try to sign in, you can ignore this email."
 msgstr ""
 
-#: src/Security/EmailMailer.php:104 src/Security/EmailMailer.php:192
+#: src/Security/EmailMailer.php:104
+#: src/Security/EmailMailer.php:192
 msgid "Never share this code with anyone — not even support staff."
 msgstr ""
 
@@ -333,7 +369,8 @@ msgstr ""
 msgid "Use the code below to finish signing in:"
 msgstr ""
 
-#: templates/backup-codes.php:15 templates/backup-codes.php:22
+#: templates/backup-codes.php:15
+#: templates/backup-codes.php:22
 msgid "Save your backup codes"
 msgstr ""
 
@@ -359,26 +396,32 @@ msgstr ""
 msgid "We sent a six-digit code to %s. No access to your inbox? Use a backup code instead."
 msgstr ""
 
-#: templates/challenge-email.php:47 templates/challenge.php:34
+#: templates/challenge-email.php:47
+#: templates/challenge.php:34
 msgid "Code"
 msgstr ""
 
-#: templates/challenge-email.php:50 templates/challenge.php:37
+#: templates/challenge-email.php:50
+#: templates/challenge.php:37
 msgid "Sign in"
 msgstr ""
 
 #. translators: %d: seconds
-#: templates/challenge-email.php:55 templates/setup-email.php:57
+#: templates/challenge-email.php:55
+#: templates/setup-email.php:57
 #, php-format
 msgid "Send a new code (wait %ds)"
 msgstr ""
 
-#: templates/challenge-email.php:56 templates/setup-email.php:58
+#: templates/challenge-email.php:56
+#: templates/setup-email.php:58
 msgid "Send a new code"
 msgstr ""
 
-#: templates/challenge-email.php:92 templates/challenge.php:40
-#: templates/setup-email.php:100 templates/setup-method-chooser.php:60
+#: templates/challenge-email.php:92
+#: templates/challenge.php:40
+#: templates/setup-email.php:100
+#: templates/setup-method-chooser.php:60
 #: templates/setup.php:49
 msgid "Signed in as"
 msgstr ""
@@ -403,7 +446,8 @@ msgstr ""
 msgid "After signing in you start the setup again with a new code. If you already added this account to an authenticator app, delete that entry first."
 msgstr ""
 
-#: templates/expired.php:31 templates/locked.php:37
+#: templates/expired.php:31
+#: templates/locked.php:37
 msgid "Go to login page"
 msgstr ""
 
@@ -423,7 +467,8 @@ msgid_plural "For your security, verification is paused. Wait %d minutes, then s
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/setup-email.php:21 templates/setup-email.php:28
+#: templates/setup-email.php:21
+#: templates/setup-email.php:28
 msgid "Confirm your email"
 msgstr ""
 
@@ -433,11 +478,13 @@ msgstr ""
 msgid "We sent a six-digit code to %s. Enter it below to finish setting up email verification."
 msgstr ""
 
-#: templates/setup-email.php:49 templates/setup.php:43
+#: templates/setup-email.php:49
+#: templates/setup.php:43
 msgid "Verification code"
 msgstr ""
 
-#: templates/setup-email.php:52 templates/setup.php:46
+#: templates/setup-email.php:52
+#: templates/setup.php:46
 msgid "Confirm and activate"
 msgstr ""
 
@@ -445,7 +492,8 @@ msgstr ""
 msgid "Use a different method"
 msgstr ""
 
-#: templates/setup-method-chooser.php:20 templates/setup-method-chooser.php:27
+#: templates/setup-method-chooser.php:20
+#: templates/setup-method-chooser.php:27
 msgid "Choose a verification method"
 msgstr ""
 

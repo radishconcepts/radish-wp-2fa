@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Radish 2FA 0.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/radish-2fa\n"
-"POT-Creation-Date: 2026-10-09T08:55:18+00:00\n"
+"POT-Creation-Date: 2026-12-02T07:59:52+00:00\n"
 "PO-Revision-Date: 2026-04-28 00:00+0000\n"
 "Last-Translator: Radish Concepts\n"
 "Language-Team: Nederlands\n"
@@ -117,7 +117,7 @@ msgstr ""
 "Wist het TOTP-secret en de back-upcodes en beëindigt alle actieve sessies "
 "van deze gebruiker."
 
-#: src/Admin/Reset.php:130 src/Admin/Settings.php:63 src/Admin/Settings.php:157
+#: src/Admin/Reset.php:130 src/Admin/Settings.php:66 src/Admin/Settings.php:166
 msgid "You do not have permission to do this."
 msgstr "Geen toegang."
 
@@ -208,15 +208,15 @@ msgstr "2FA opnieuw instellen"
 msgid "You must be signed in."
 msgstr "Je moet ingelogd zijn."
 
-#: src/Admin/Settings.php:75
+#: src/Admin/Settings.php:78
 msgid "Settings saved."
 msgstr "Instellingen opgeslagen."
 
-#: src/Admin/Settings.php:82
+#: src/Admin/Settings.php:85
 msgid "Authentication methods"
 msgstr "Verificatiemethoden"
 
-#: src/Admin/Settings.php:84
+#: src/Admin/Settings.php:87
 msgid ""
 "Choose which two-factor methods users can pick from. Authenticator app is "
 "always available; email is opt-in."
@@ -224,33 +224,33 @@ msgstr ""
 "Kies welke tweestapsverificatiemethoden gebruikers mogen kiezen. "
 "Authenticator-app is altijd beschikbaar; e-mail is optioneel."
 
-#: src/Admin/Settings.php:90 src/Admin/Settings.php:93
+#: src/Admin/Settings.php:93 src/Admin/Settings.php:96
 msgid "Methods"
 msgstr "Methoden"
 
-#: src/Admin/Settings.php:96
+#: src/Admin/Settings.php:99
 msgid "Authenticator app (TOTP)"
 msgstr "Authenticator-app (TOTP)"
 
-#: src/Admin/Settings.php:98
+#: src/Admin/Settings.php:101
 msgid "Always available."
 msgstr "Altijd beschikbaar."
 
-#: src/Admin/Settings.php:102 src/Methods/Method.php:31
+#: src/Admin/Settings.php:105 src/Methods/Method.php:31
 msgid "Email"
 msgstr "E-mail"
 
-#: src/Admin/Settings.php:104
+#: src/Admin/Settings.php:107
 msgid "Send a one-time code to the user’s WordPress profile email."
 msgstr ""
 "Stuur een eenmalige code naar het e-mailadres in het WordPress-profiel van "
 "de gebruiker."
 
-#: src/Admin/Settings.php:112
+#: src/Admin/Settings.php:115
 msgid "Enforced roles"
 msgstr "Verplichte rollen"
 
-#: src/Admin/Settings.php:114
+#: src/Admin/Settings.php:117
 msgid ""
 "Users with a checked role must set up two-factor authentication before they "
 "can access the site."
@@ -258,21 +258,43 @@ msgstr ""
 "Gebruikers met een aangevinkte rol moeten tweestapsverificatie instellen "
 "voordat ze toegang krijgen."
 
-#: src/Admin/Settings.php:120 src/Admin/Settings.php:123
+#: src/Admin/Settings.php:119
+msgid ""
+"The list holds the roles of every site in the network. A checked role on any "
+"site means 2FA on all sites."
+msgstr ""
+"De lijst bevat de rollen van alle sites in het netwerk. Een aangevinkte rol "
+"op één site betekent tweestapsverificatie op alle sites."
+
+#: src/Admin/Settings.php:126 src/Admin/Settings.php:129
 msgid "Roles"
 msgstr "Rollen"
 
-#: src/Admin/Settings.php:137
+#: src/Admin/Settings.php:146
 msgid "Super admins"
 msgstr "Super admins"
 
-#: src/Admin/Settings.php:141
+#: src/Admin/Settings.php:150
 msgid "Require 2FA for all super admins (strongly recommended)"
 msgstr "Verplicht 2FA voor alle super admins (sterk aanbevolen)"
 
-#: src/Admin/Settings.php:149
+#: src/Admin/Settings.php:158
 msgid "Save"
 msgstr "Opslaan"
+
+#. translators: %s: comma-separated list of site names.
+#: src/Admin/Settings.php:348
+#, php-format
+msgid "Only on: %s"
+msgstr "Alleen op: %s"
+
+#. translators: 1: comma-separated list of site names, 2: number of sites not listed.
+#: src/Admin/Settings.php:353
+#, php-format
+msgid "Only on: %1$s and %2$d other site"
+msgid_plural "Only on: %1$s and %2$d other sites"
+msgstr[0] "Alleen op: %1$s en %2$d andere site"
+msgstr[1] "Alleen op: %1$s en %2$d andere sites"
 
 #: src/Auth/ApiLogin.php:59
 msgid ""
@@ -498,8 +520,8 @@ msgid ""
 "added this account to an authenticator app, delete that entry first."
 msgstr ""
 "Na het inloggen begin je opnieuw met instellen, met een nieuwe code. Heb je "
-"dit account al toegevoegd aan een authenticator-app? Verwijder die invoer dan "
-"eerst."
+"dit account al toegevoegd aan een authenticator-app? Verwijder die invoer "
+"dan eerst."
 
 #: templates/expired.php:31 templates/locked.php:37
 msgid "Go to login page"

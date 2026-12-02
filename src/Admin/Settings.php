@@ -5,8 +5,8 @@ declare( strict_types=1 );
 namespace RadishConcepts\TwoFactor\Admin;
 
 use RadishConcepts\TwoFactor\Methods\Method;
+use RadishConcepts\TwoFactor\Roles;
 use RadishConcepts\TwoFactor\Storage\UserMeta;
-use WP_Roles;
 use WP_Session_Tokens;
 
 final class Settings {
@@ -14,6 +14,9 @@ final class Settings {
 	public const OPTION_KEY = 'radish_2fa_settings';
 	public const PAGE_SLUG  = 'radish-2fa';
 	public const NONCE_KEY  = 'radish_2fa_settings_nonce';
+
+	/** How many site names a site-specific role lists before it counts the rest. */
+	private const SITES_SHOWN = 3;
 
 	private const DEFAULTS = [
 		'enforced_roles'       => [],
@@ -64,7 +67,7 @@ final class Settings {
 		}
 
 		$settings = $this->get();
-		$roles    = $this->get_all_roles();
+		$roles    = Roles::instance()->available_roles();
 		$saved    = isset( $_GET['updated'] ) && '1' === $_GET['updated'];
 
 		?>
@@ -112,6 +115,9 @@ final class Settings {
 				<h2><?php esc_html_e( 'Enforced roles', 'radish-2fa' ); ?></h2>
 				<p class="description">
 					<?php esc_html_e( 'Users with a checked role must set up two-factor authentication before they can access the site.', 'radish-2fa' ); ?>
+					<?php if ( is_multisite() ) : ?>
+						<?php esc_html_e( 'The list holds the roles of every site in the network. A checked role on any site means 2FA on all sites.', 'radish-2fa' ); ?>
+					<?php endif; ?>
 				</p>
 
 				<table class="form-table" role="presentation">
@@ -121,11 +127,14 @@ final class Settings {
 						<td>
 							<fieldset>
 								<legend class="screen-reader-text"><?php esc_html_e( 'Roles', 'radish-2fa' ); ?></legend>
-								<?php foreach ( $roles as $role_key => $role_name ) : ?>
+								<?php foreach ( $roles as $role_key => $role ) : ?>
 									<label style="display:block; margin-bottom:.4em;">
 										<input type="checkbox" name="enforced_roles[]" value="<?php echo esc_attr( $role_key ); ?>" <?php checked( in_array( $role_key, $settings['enforced_roles'], true ) ); ?>>
-										<?php echo esc_html( $role_name ); ?>
+										<?php echo esc_html( $role['label'] ); ?>
 										<code style="margin-left:.4em; font-size:.85em; color:#666;"><?php echo esc_html( $role_key ); ?></code>
+										<?php if ( $role['sites'] ) : ?>
+											<span class="description" style="display:block; margin-left:1.6em;"><?php echo esc_html( $this->sites_label( $role['sites'] ) ); ?></span>
+										<?php endif; ?>
 									</label>
 								<?php endforeach; ?>
 							</fieldset>
@@ -163,7 +172,7 @@ final class Settings {
 			? array_map( 'sanitize_key', wp_unslash( $_POST['enforced_roles'] ) )
 			: [];
 
-		$valid_role_keys = array_keys( $this->get_all_roles() );
+		$valid_role_keys = array_keys( Roles::instance()->available_roles() );
 		$enforced_roles  = array_values( array_intersect( $enforced_roles, $valid_role_keys ) );
 
 		$enforce_super_admins = ! empty( $_POST['enforce_super_admins'] );
@@ -326,19 +335,24 @@ final class Settings {
 	}
 
 	/**
-	 * @return array<string,string> role-key => label
+	 * Say on which sites a role exists, naming at most three of them.
+	 *
+	 * @param string[] $sites Site names.
 	 */
-	private function get_all_roles(): array {
-		$wp_roles = wp_roles();
-		if ( ! $wp_roles instanceof WP_Roles ) {
-			return [];
+	private function sites_label( array $sites ): string {
+		$shown = array_slice( $sites, 0, self::SITES_SHOWN );
+		$more  = count( $sites ) - count( $shown );
+
+		if ( 0 === $more ) {
+			/* translators: %s: comma-separated list of site names. */
+			return sprintf( __( 'Only on: %s', 'radish-2fa' ), implode( ', ', $shown ) );
 		}
 
-		$out = [];
-		foreach ( $wp_roles->roles as $key => $role ) {
-			$out[ $key ] = translate_user_role( $role['name'] ?? $key );
-		}
-
-		return $out;
+		return sprintf(
+			/* translators: 1: comma-separated list of site names, 2: number of sites not listed. */
+			_n( 'Only on: %1$s and %2$d other site', 'Only on: %1$s and %2$d other sites', $more, 'radish-2fa' ),
+			implode( ', ', $shown ),
+			$more
+		);
 	}
 }
