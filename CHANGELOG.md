@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-02
+
+### Fixed
+- The setup and challenge pages work on sites with the "Redirect to login if not logged in" plugin. That plugin sends every logged-out request to `wp-login.php`, and the 2FA pages run before the auth cookie is set, so after the password step the user landed on the login form again and never saw the 2FA step. The plugin now answers that plugin's `rtl_override_redirect` filter with `true` for the two 2FA routes (`Routes::is_current_request()`), read from `$wp->query_vars` so it works on both `parse_request` and `template_redirect`. Every request to these routes ends in the 2FA controller, so no site content reaches a logged-out visitor.
+
+### Tests
+- `ForceLoginBypassTest` and two new cases in `RoutesTest`.
+
 ## [0.3.4] - 2026-12-02
 
 ### Fixed
@@ -153,7 +161,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `radish_2fa_totp_issuer` filter for customizing the TOTP app issuer label.
 - Dutch translation; `.pot` file shipped for additional locales.
 
-[Unreleased]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.4...HEAD
+[Unreleased]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.5...HEAD
+[0.3.5]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.1...v0.3.2

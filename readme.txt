@@ -3,7 +3,7 @@ Contributors: radishconcepts
 Tags: two-factor-authentication, 2fa, totp, security, multisite
 Requires at least: 6.2
 Tested up to: 6.7
-Stable tag: 0.3.4
+Stable tag: 0.3.5
 Requires PHP: 8.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -103,6 +103,9 @@ WordPress 6.2 or higher and PHP 8.1 or higher. The PHP sodium extension is recom
 <!-- TODO: Add screenshots. Recommended: (1) the role-enforcement settings page, (2) the frontend /2fa/setup page with QR code, (3) the /2fa/challenge page, (4) the backup codes screen, (5) the user-edit reset block. Name files screenshot-1.png, screenshot-2.png, etc. in the /assets/ directory. -->
 
 == Changelog ==
+
+= 0.3.5 =
+* Fix: Sites that use the "Redirect to login if not logged in" plugin show the 2FA setup and verification pages again. Before, that plugin sent users back to the login form after their password, and they could not sign in.
 
 = 0.3.4 =
 * Fix: On multisite, the network settings page lists the roles of every site. A role that exists on only one site can now be enforced too.
