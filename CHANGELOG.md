@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.6] - 2026-12-08
+
+### Fixed
+- On multisite the entry in the authenticator app names the network's domain (`login@network-domain`). It named the site where the user ran setup, so a user who set up on one domain saw that domain in the app when signing in on another, as if the code only worked on the first site. The secret is stored per user and the code is valid on every site of the network. `Totp::get_label_host()` returns `get_network()->domain` and falls back to the site's host when the network has none. An authenticator app stores the label when the QR code is scanned, so existing entries keep the old label and keep working; only new setups get the new one. Single-site installs are unaffected.
+
+### Tests
+- Three new cases in `TotpTest`: the label on a single site, on multisite, and on multisite without a network domain.
+
 ## [0.3.5] - 2026-12-02
 
 ### Fixed
@@ -161,7 +169,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `radish_2fa_totp_issuer` filter for customizing the TOTP app issuer label.
 - Dutch translation; `.pot` file shipped for additional locales.
 
-[Unreleased]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.5...HEAD
+[Unreleased]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.6...HEAD
+[0.3.6]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.5...v0.3.6
 [0.3.5]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/radishconcepts/radish-wp-2fa/compare/v0.3.2...v0.3.3
