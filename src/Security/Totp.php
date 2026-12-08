@@ -54,9 +54,25 @@ final class Totp {
 	}
 
 	private function get_account_label( WP_User $user ): string {
-		$host = wp_parse_url( home_url(), PHP_URL_HOST ) ?: 'site';
+		return sprintf( '%s@%s', $user->user_login, $this->get_label_host() );
+	}
 
-		return sprintf( '%s@%s', $user->user_login, $host );
+	/**
+	 * Host shown after the login in the authenticator app.
+	 *
+	 * On multisite the secret is valid on every site of the network, so the
+	 * label names the network's domain. The host of the site where setup runs
+	 * would make the entry look like it only belongs to that one site.
+	 */
+	private function get_label_host(): string {
+		if ( is_multisite() ) {
+			$network_domain = (string) ( get_network()->domain ?? '' );
+			if ( '' !== $network_domain ) {
+				return $network_domain;
+			}
+		}
+
+		return wp_parse_url( home_url(), PHP_URL_HOST ) ?: 'site';
 	}
 
 	private function __construct() {

@@ -554,7 +554,9 @@ if ( ! function_exists( 'wp_mail' ) ) {
 
 if ( ! function_exists( 'get_network' ) ) {
 	function get_network() {
-		return null;
+		global $rt2fa_test_network;
+
+		return $rt2fa_test_network ?? null;
 	}
 }
 

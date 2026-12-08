@@ -11,6 +11,13 @@ use WP_User;
 
 final class TotpTest extends TestCase {
 
+	protected function tearDown(): void {
+		global $rt2fa_test_multisite, $rt2fa_test_network;
+
+		$rt2fa_test_multisite = false;
+		$rt2fa_test_network   = null;
+	}
+
 	public function test_generate_secret_returns_32_char_base32(): void {
 		$secret = Totp::instance()->generate_secret();
 
@@ -61,5 +68,41 @@ final class TotpTest extends TestCase {
 		self::assertStringStartsWith( 'otpauth://totp/', $uri );
 		self::assertStringContainsString( 'secret=' . $secret, $uri );
 		self::assertStringContainsString( 'alice', $uri );
+	}
+
+	public function test_account_label_uses_site_host_on_single_site(): void {
+		$uri = Totp::instance()->get_qr_provisioning_uri( new WP_User( 1, [], 'alice' ), 'JBSWY3DPEHPK3PXP' );
+
+		self::assertStringContainsString( rawurlencode( 'alice@example.test' ), $uri );
+	}
+
+	/**
+	 * The secret is valid on every site of the network, so the label must not
+	 * name the site where setup happened to run.
+	 */
+	public function test_account_label_uses_network_domain_on_multisite(): void {
+		global $rt2fa_test_multisite, $rt2fa_test_network;
+
+		$rt2fa_test_multisite = true;
+		$rt2fa_test_network   = (object) [
+			'site_name' => 'Test Network',
+			'domain'    => 'network.test',
+		];
+
+		$uri = Totp::instance()->get_qr_provisioning_uri( new WP_User( 1, [], 'alice' ), 'JBSWY3DPEHPK3PXP' );
+
+		self::assertStringContainsString( rawurlencode( 'alice@network.test' ), $uri );
+		self::assertStringNotContainsString( 'example.test', $uri );
+	}
+
+	public function test_account_label_falls_back_to_site_host_without_network_domain(): void {
+		global $rt2fa_test_multisite, $rt2fa_test_network;
+
+		$rt2fa_test_multisite = true;
+		$rt2fa_test_network   = null;
+
+		$uri = Totp::instance()->get_qr_provisioning_uri( new WP_User( 1, [], 'alice' ), 'JBSWY3DPEHPK3PXP' );
+
+		self::assertStringContainsString( rawurlencode( 'alice@example.test' ), $uri );
 	}
 }
